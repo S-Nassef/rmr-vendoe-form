@@ -252,6 +252,13 @@
   }
   body.ar .success h2{font-family:'Tajawal', sans-serif;text-transform:none;}
   .success p{color:var(--ink-soft);font-size:14px;margin:0;}
+
+  .section-note{
+    color:var(--ink-soft);
+    font-size:11.5px;
+    margin-top:10px;
+    line-height:1.5;
+  }
 </style>
 </head>
 <body>
@@ -307,8 +314,8 @@
           </div>
         </div>
         <div class="field">
-          <label data-i18n="labelEmail">Email *</label>
-          <input type="email" id="email" placeholder="you@brand.com" required>
+          <label data-i18n="labelEmail">Email</label>
+          <input type="email" id="email" placeholder="you@brand.com">
         </div>
       </div>
 
@@ -327,14 +334,16 @@
             <input type="number" id="quantity" min="1" required>
           </div>
           <div class="field">
-            <label data-i18n="labelSize">Required size *</label>
+            <label data-i18n="labelSize">Required size</label>
             <div class="pill-group" id="sizeGroup">
               <div class="pill" data-value="120cm" data-i18n="pillSize120">120 cm</div>
               <div class="pill" data-value="90cm" data-i18n="pillSize90">90 cm</div>
               <div class="pill" data-value="55cm" data-i18n="pillSize55">55 cm</div>
+              <div class="pill" data-value="Clothes Stand" data-i18n="pillClothesStand">Clothes Stand</div>
             </div>
           </div>
         </div>
+        <p class="section-note" data-i18n="spaceNote">**Please note that each whole stand has mixed shelf sizes</p>
       </div>
 
       <div class="section">
@@ -375,16 +384,18 @@
     hintPhone: {en:"— numbers only", ar:"— أرقام فقط"},
     labelWhatsapp: {en:"WhatsApp", ar:"واتساب"},
     hintWhatsapp: {en:"— if different", ar:"— إن اختلف"},
-    labelEmail: {en:"Email *", ar:"البريد الإلكتروني *"},
+    labelEmail: {en:"Email", ar:"البريد الإلكتروني"},
     sectionSpace: {en:"Space Needed", ar:"المساحة المطلوبة"},
     labelSpaceType: {en:"Whole stand or separate shelves? *", ar:"استاند كامل أم أرفف منفصلة؟ *"},
     pillWholeStand: {en:"Whole stand", ar:"استاند كامل"},
     pillSeparateShelves: {en:"Separate shelves", ar:"أرفف منفصلة"},
     labelQuantity: {en:"How many do you need? *", ar:"كم عدد ما تحتاجه؟ *"},
-    labelSize: {en:"Required size *", ar:"المقاس المطلوب *"},
+    labelSize: {en:"Required size", ar:"المقاس المطلوب"},
     pillSize120: {en:"120 cm", ar:"120 سم"},
     pillSize90: {en:"90 cm", ar:"90 سم"},
     pillSize55: {en:"55 cm", ar:"55 سم"},
+    pillClothesStand: {en:"Clothes Stand", ar:"استاند ملابس"},
+    spaceNote: {en:"**Please note that each whole stand has mixed shelf sizes", ar:"**يرجى ملاحظة أن كل استاند كامل يحتوي على مقاسات أرفف مختلطة"},
     sectionNotes: {en:"Notes", ar:"ملاحظات"},
     labelComments: {en:"Comments or special requests", ar:"تعليقات أو طلبات خاصة"},
     submitBtn: {en:"Submit application", ar:"إرسال الطلب"},
@@ -462,10 +473,8 @@
     if (!brandName) missing.push(fieldNames.brandName[currentLang]);
     if (!contactName) missing.push(fieldNames.contactName[currentLang]);
     if (!phone) missing.push(fieldNames.phone[currentLang]);
-    if (!email) missing.push(fieldNames.email[currentLang]);
     if (!selectedSpaceType) missing.push(fieldNames.spaceType[currentLang]);
     if (!quantity) missing.push(fieldNames.quantity[currentLang]);
-    if (!selectedSize) missing.push(fieldNames.size[currentLang]);
 
     if (missing.length) {
       errorEl.textContent = errors.missingPrefix[currentLang] + missing.join('، ') + '.';
@@ -482,7 +491,7 @@
 
     const pageLink = document.getElementById('pageLink').value.trim();
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       errorEl.textContent = errors.emailInvalid[currentLang];
       errorEl.style.display = 'block';
       return;
